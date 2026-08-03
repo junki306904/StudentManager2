@@ -1,30 +1,29 @@
-import java.util.Scanner;
 public class MainProgram {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         StudentManager manager = new StudentManager();
+        InputMenu menu = new InputMenu();
         boolean run = true;
 
         while(run) {
-            Menu.mainMenu();
-            switch(manager.selectMenu(sc.nextInt())) {
+            int inputMenu = menu.inputMainMenu();
+            switch(inputMenu) {
                 case 1:
-                    manager.addStudent();
+                    manager.addStudent(menu);
                     break;
                 case 2:
                     manager.printAllStudentInfo();
                     break;
                 case 3:
-                    manager.findStudentByNumber();
+                    manager.findStudentByNumber(menu);
                     break;
                 case 4:
-                    manager.findStudentByName();
+                    manager.findStudentByName(menu);
                     break;
                 case 5:
-                    manager.updateInfo();
+                    manager.updateInfo(menu);
                     break;
                 case 6:
-                    manager.deleteStudent();
+                    manager.deleteStudent(menu);
                     break;
                 case 7:
                     manager.allStudentTypeTotalAvg();
@@ -36,13 +35,13 @@ public class MainProgram {
                     manager.bestAverage();
                     break;
                 case 10:
-                    manager.findStudentByDept();
+                    manager.findStudentByDept(menu);
                     break;
                 case 11:
-                    manager.findStudentByGrade();
+                    manager.findStudentByGrade(menu);
                     break;
                 case 12:
-                    manager.findStudentByType();
+                    manager.findStudentByType(menu);
                     break;
                 case 13:
                     manager.lowAttendance();

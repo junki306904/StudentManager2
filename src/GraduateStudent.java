@@ -8,7 +8,7 @@ public class GraduateStudent extends Student{
                            int attend, String labName, int presentation) {
         super(number, name, grade, dept, kor, eng, math, attend);
         this.labName = labName;
-        this. presentation = presentation;
+        this.presentation = presentation;
     }
 
     @Override
