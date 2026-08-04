@@ -2,7 +2,7 @@ public class ExchangeStudent extends Student{
 
     private String originCountry;
     private int koreanLevel;
-    private String studentType = "교환학생";
+    private final String studentType = "교환학생";
 
     public ExchangeStudent(int number, String name, int grade, String dept, int kor, int eng, int math,
                            int attend, String originCountry, int koreanLevel) {

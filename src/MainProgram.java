@@ -53,7 +53,7 @@ public class MainProgram {
                     manager.countScholarByType();
                     break;
                 case 16:
-                    manager.sortByAverage();
+                    manager.sortByAvg();
                     break;
                 case 17:
                     manager.sortByName();

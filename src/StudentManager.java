@@ -1,14 +1,14 @@
 import java.util.*;
 
 public class StudentManager {
-    private ArrayList<Student> stu = new ArrayList<>();
+    private final ArrayList<Student> stu = new ArrayList<>();
     private final String[] DEPT = {"컴공", "경영", "영문"};
 
     public void addStudent(InputMenu menu) {
         int type = menu.inputStudentType();
         int number = menu.inputStudentNumber();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getNumber() == number) {
+        for (Student student : stu) {
+            if (student.getNumber() == number) {
                 System.out.println("이미 등록된 번호입니다");
                 return;
             }
@@ -37,20 +37,20 @@ public class StudentManager {
     }
 
     public void printAllStudentInfo() {
-        if (stu.size() == 0) {
+        if (stu.isEmpty()) {
             System.out.println("등록된 학생이 없습니다");
             return;
         }
-        for (int i = 0; i < stu.size(); i++) {
-            stu.get(i).printInfo();
+        for (Student student : stu) {
+            student.printInfo();
         }
     }
 
     public void findStudentByNumber(InputMenu menu) {
         int number = menu.inputStudentNumber();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getNumber() == number) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getNumber() == number) {
+                student.printInfo();
                 return;
             }
         }
@@ -60,9 +60,9 @@ public class StudentManager {
     public void findStudentByName(InputMenu menu) {
         int count = 0;
         String name = menu.inputName();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getName().equals(name)) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getName().equals(name)) {
+                student.printInfo();
                 count++;
             }
         }
@@ -73,62 +73,62 @@ public class StudentManager {
 
     public void updateInfo(InputMenu menu) {
         int number = menu.inputStudentNumber();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getNumber() == number) {
+        for (Student student : stu) {
+            if (student.getNumber() == number) {
 
-                stu.get(i).updateInfoMenu();
+                student.updateInfoMenu();
                 int num = menu.inputNumber();
                 switch (num) {
                     case 1:
                         int grade = menu.inputGrade();
-                        stu.get(i).setGrade(grade);
+                        student.setGrade(grade);
                         break;
                     case 2:
                         String dept = menu.inputDept();
-                        stu.get(i).setDept(dept);
+                        student.setDept(dept);
                         break;
                     case 3:
                         int kor = menu.inputKor();
-                        stu.get(i).setKor(kor);
+                        student.setKor(kor);
                         break;
                     case 4:
                         int eng = menu.inputEng();
-                        stu.get(i).setKor(eng);
+                        student.setKor(eng);
                         break;
                     case 5:
                         int math = menu.inputMath();
-                        stu.get(i).setKor(math);
+                        student.setKor(math);
                         break;
                     case 6:
                         int attend = menu.inputAttend();
-                        stu.get(i).setKor(attend);
+                        student.setKor(attend);
                         break;
                     case 7:
-                        if (stu.get(i) instanceof UndergraduateStudent) {
+                        if (student instanceof UndergraduateStudent undergraduateStudent) {
                             String club = menu.inputClubName();
-                            ((UndergraduateStudent) stu.get(i)).setClubName(club);
-                        } else if (stu.get(i) instanceof GraduateStudent) {
+                            undergraduateStudent.setClubName(club);
+                        } else if (student instanceof GraduateStudent graduateStudent) {
                             String lab = menu.inputLabName();
-                            ((GraduateStudent) stu.get(i)).setLabName(lab);
-                        } else if (stu.get(i) instanceof ExchangeStudent) {
+                            graduateStudent.setLabName(lab);
+                        } else if (student instanceof ExchangeStudent exchangeStudent) {
                             String origin = menu.inputOrigin();
-                            ((ExchangeStudent) stu.get(i)).setOriginCountry(origin);
+                            exchangeStudent.setOriginCountry(origin);
                         }
                         break;
                     case 8:
-                        if (stu.get(i) instanceof UndergraduateStudent) {
+                        if (student instanceof UndergraduateStudent) {
                             int major = menu.inputMajorCredit();
-                            ((UndergraduateStudent) stu.get(i)).setMajorCredit(major);
-                        } else if (stu.get(i) instanceof GraduateStudent) {
+                            ((UndergraduateStudent) student).setMajorCredit(major);
+                        } else if (student instanceof GraduateStudent) {
                             int pst = menu.inputPresentation();
-                            ((GraduateStudent) stu.get(i)).setPresentation(pst);
-                        } else if (stu.get(i) instanceof ExchangeStudent) {
+                            ((GraduateStudent) student).setPresentation(pst);
+                        } else if (student instanceof ExchangeStudent) {
                             int korLevel = menu.inputKorLevel();
-                            ((ExchangeStudent) stu.get(i)).setKoreanLevel(korLevel);
+                            ((ExchangeStudent) student).setKoreanLevel(korLevel);
                         }
                         break;
                 }
-                stu.get(i).scholar();
+                student.scholar();
                 System.out.println("수정이 완료되었습니다");
                 return;
             }
@@ -149,43 +149,43 @@ public class StudentManager {
     }
 
     public void allStudentTypeTotalAvg() {
-        if (stu.size() == 0) {
+        if (stu.isEmpty()) {
             System.out.println("등록된 학생이 없습니다");
             return;
         }
-        for (int i = 0; i < stu.size(); i++) {
-            System.out.println(stu.get(i).getName() + " / " + stu.get(i).getStudentType() + " = 총점 : " +
-                    stu.get(i).getTotal() + ", 평균 : " + stu.get(i).getAverage());
+        for (Student student : stu) {
+            System.out.println(student.getName() + " / " + student.getStudentType() + " = 총점 : " +
+                    student.getTotal() + ", 평균 : " + student.getAverage());
         }
     }
 
     public void overallAverage() {
-        if (stu.size() == 0) {
+        if (stu.isEmpty()) {
             System.out.println("등록된 학생이 없습니다");
             return;
         }
         double sum = 0;
         double count = 0;
-        for (int i = 0; i < stu.size(); i++) {
-            sum += stu.get(i).getAverage();
+        for (Student student : stu) {
+            sum += student.getAverage();
             count++;
         }
         System.out.println("전체 학생 평균 : " + sum / count);
     }
 
     public void bestAverage() {
-        if (stu.size() == 0) {
+        if (stu.isEmpty()) {
             System.out.println("등록된 학생이 없습니다");
         }
         double max = 0;
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getAverage() > max) {
-                max = stu.get(i).getAverage();
+        for (Student student : stu) {
+            if (student.getAverage() > max) {
+                max = student.getAverage();
             }
         }
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getAverage() == max) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getAverage() == max) {
+                student.printInfo();
             }
         }
     }
@@ -193,9 +193,9 @@ public class StudentManager {
     public void findStudentByDept(InputMenu menu) {
         int count = 0;
         String dept = menu.inputDept();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getDept().equals(dept)) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getDept().equals(dept)) {
+                student.printInfo();
                 count++;
             }
         }
@@ -207,9 +207,9 @@ public class StudentManager {
     public void findStudentByGrade(InputMenu menu) {
         int count = 0;
         int grade = menu.inputGrade();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getGrade() == grade) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getGrade() == grade) {
+                student.printInfo();
                 count++;
             }
         }
@@ -221,9 +221,9 @@ public class StudentManager {
     public void findStudentByType(InputMenu menu) {
         int count = 0;
         String type = menu.inputType();
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getStudentType().equals(type)) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getStudentType().equals(type)) {
+                student.printInfo();
                 count++;
             }
         }
@@ -234,9 +234,9 @@ public class StudentManager {
 
     public void lowAttendance() {
         int count = 0;
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).getAttend() < 15) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.getAttend() < 15) {
+                student.printInfo();
                 count++;
             }
         }
@@ -247,9 +247,9 @@ public class StudentManager {
 
     public void scholarStudent() {
         int count = 0;
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i).scholar() == true) {
-                stu.get(i).printInfo();
+        for (Student student : stu) {
+            if (student.scholar()) {
+                student.printInfo();
                 count++;
             }
         }
@@ -260,12 +260,12 @@ public class StudentManager {
 
     public void countScholarByType() {
         int[] count = new int[3];
-        for (int i = 0; i < stu.size(); i++) {
-            if (stu.get(i) instanceof UndergraduateStudent && stu.get(i).scholar() == true) {
+        for (Student student : stu) {
+            if (student instanceof UndergraduateStudent && student.scholar()) {
                 count[0]++;
-            } else if (stu.get(i) instanceof GraduateStudent && stu.get(i).scholar() == true) {
+            } else if (student instanceof GraduateStudent && student.scholar()) {
                 count[1]++;
-            } else if (stu.get(i) instanceof ExchangeStudent && stu.get(i).scholar() == true) {
+            } else if (student instanceof ExchangeStudent && student.scholar()) {
                 count[2]++;
             }
         }
@@ -274,102 +274,94 @@ public class StudentManager {
         System.out.println("교환학생 장학생 수 : " + count[2] + "명");
     }
 
-    public void sortByAverage() {
-        for (int i = 0; i < stu.size() - 1; i++) {
-            for (int j = i + 1; j < stu.size(); j++) {
-                if (stu.get(i).getAverage() < stu.get(j).getAverage()) {
-                    Student tmp = stu.get(i);
-                    stu.set(i, stu.get(j));
-                    stu.set(j, tmp);
-                }
+    public void sortByAvg() {
+        stu.sort(new Comparator<Student>() {
+            @Override
+            public int compare(Student o1, Student o2) {
+                return Double.compare(o2.getAverage(), o1.getAverage());
             }
-        }
-        for (int i = 0; i < stu.size(); i++) {
-            System.out.println(stu.get(i).getName());
+        });
+        for(Student student : stu) {
+            student.printInfo();
         }
     }
 
     public void sortByName() {
-        for (int i = 0; i < stu.size() - 1; i++) {
-            for (int j = i + 1; j < stu.size(); j++) {
-                if (stu.get(i).getName().compareTo(stu.get(j).getName()) > 0) {
-                    Student tmp = stu.get(i);
-                    stu.set(i, stu.get(j));
-                    stu.set(j, tmp);
-                }
-            }
-        }
-        for (int i = 0; i < stu.size(); i++) {
-            System.out.println(stu.get(i).getName());
-
-        }
+       stu.sort(new Comparator<Student>() {
+           @Override
+           public int compare(Student o1, Student o2) {
+               return o1.getName().compareTo(o2.getName());
+           }
+       });
+       for(Student student : stu) {
+           student.printInfo();
+       }
     }
 
 
-        public void averageByDept () {
-            if (stu.size() == 0) {
-                System.out.println("등록된 학생이 없습니다");
-                return;
-            }
-            double[] sum = new double[DEPT.length];
-            double[] count = new double[DEPT.length];
-            for (int i = 0; i < stu.size(); i++) {
-                for (int j = 0; j < DEPT.length; j++) {
-                    if (stu.get(i).getDept().equals(DEPT[j])) {
-                        sum[j] += stu.get(i).getAverage();
-                        count[j]++;
-                    }
-                }
-            }
-            for (int i = 0; i < DEPT.length; i++) {
-                if (sum[i] != 0) {
-                    System.out.println(DEPT[i] + "과 평균 : " + sum[i] / count[i]);
+    public void averageByDept() {
+        if (stu.isEmpty()) {
+            System.out.println("등록된 학생이 없습니다");
+            return;
+        }
+        double[] sum = new double[DEPT.length];
+        double[] count = new double[DEPT.length];
+        for (Student student : stu) {
+            for (int j = 0; j < DEPT.length; j++) {
+                if (student.getDept().equals(DEPT[j])) {
+                    sum[j] += student.getAverage();
+                    count[j]++;
                 }
             }
         }
-
-        public void averageByType () {
-            double[] sum = new double[3];
-            double[] count = new double[3];
-            for (int i = 0; i < stu.size(); i++) {
-                if (stu.get(i) instanceof UndergraduateStudent) {
-                    sum[0] += stu.get(i).getAverage();
-                    count[0]++;
-                } else if (stu.get(i) instanceof GraduateStudent) {
-                    sum[1] += stu.get(i).getAverage();
-                    count[1]++;
-                } else if (stu.get(i) instanceof ExchangeStudent) {
-                    sum[2] += stu.get(i).getAverage();
-                    count[2]++;
-                }
-            }
-            System.out.println("학부생 평균 : " + sum[0] / count[0]);
-            System.out.println("대학원생 평균 : " + sum[1] / count[1]);
-            System.out.println("교환학생 평균 : " + sum[2] / count[2]);
-        }
-
-        public void bestAttendance () {
-            if (stu.size() == 0) {
-                System.out.println("등록된 학생이 없습니다");
-                return;
-            }
-            int best = 0;
-            for (int i = 0; i < stu.size(); i++) {
-                if (stu.get(i).getAttend() > best) {
-                    best = stu.get(i).getAttend();
-                }
-            }
-            for (int i = 0; i < stu.size(); i++) {
-                if (stu.get(i).getAttend() == best) {
-                    stu.get(i).printInfo();
-                }
+        for (int i = 0; i < DEPT.length; i++) {
+            if (sum[i] != 0) {
+                System.out.println(DEPT[i] + "과 평균 : " + sum[i] / count[i]);
             }
         }
+    }
 
-        public void printAll () {
-            for (int i = 0; i < stu.size(); i++) {
-                Student student = stu.get(i);
+    public void averageByType() {
+        double[] sum = new double[3];
+        double[] count = new double[3];
+        for (Student student : stu) {
+            if (student instanceof UndergraduateStudent) {
+                sum[0] += student.getAverage();
+                count[0]++;
+            } else if (student instanceof GraduateStudent) {
+                sum[1] += student.getAverage();
+                count[1]++;
+            } else if (student instanceof ExchangeStudent) {
+                sum[2] += student.getAverage();
+                count[2]++;
+            }
+        }
+        System.out.println("학부생 평균 : " + sum[0] / count[0]);
+        System.out.println("대학원생 평균 : " + sum[1] / count[1]);
+        System.out.println("교환학생 평균 : " + sum[2] / count[2]);
+    }
+
+    public void bestAttendance() {
+        if (stu.isEmpty()) {
+            System.out.println("등록된 학생이 없습니다");
+            return;
+        }
+        int best = 0;
+        for (Student student : stu) {
+            if (student.getAttend() > best) {
+                best = student.getAttend();
+            }
+        }
+        for (Student student : stu) {
+            if (student.getAttend() == best) {
                 student.printInfo();
             }
         }
     }
+
+    public void printAll() {
+        for (Student student : stu) {
+            student.printInfo();
+        }
+    }
+}

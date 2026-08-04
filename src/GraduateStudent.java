@@ -2,7 +2,7 @@ public class GraduateStudent extends Student{
 
     private String labName;
     private int presentation;
-    private String studentType = "대학원생";
+    private final String studentType = "대학원생";
 
     public GraduateStudent(int number, String name, int grade, String dept, int kor, int eng, int math,
                            int attend, String labName, int presentation) {

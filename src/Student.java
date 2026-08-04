@@ -57,22 +57,6 @@ public class Student extends Person {
         this.kor = kor;
     }
 
-    public int getEng() {
-        return eng;
-    }
-
-    public void setEng(int eng) {
-        this.eng = eng;
-    }
-
-    public int getMath() {
-        return math;
-    }
-
-    public void setMath(int math) {
-        this.math = math;
-    }
-
     public int getTotal() {
         return kor + eng + math;
     }
